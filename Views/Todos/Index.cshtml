@@ -1,0 +1,33 @@
+@model List<Todo>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Index</h1>
+
+<p>
+    <a asp-action="Create">Create New</a>
+</p>
+
+
+<div class="flexContained">
+
+@for(int i=0;i<Model.Count();i++)
+{
+    <div class="card">
+            <div>
+                <h1 class="text">@Model[i].Title</h1>
+                <h5 class="text">@Model[i].DeadLine</h5>
+            </div>
+            <div>
+                <p class="text">@Model[i].Description</p>
+            </div>
+            <form asp-action="delete" method="post">
+                <input type="hidden" asp-for="ElementAt(i).Id" />
+                <input type="submit" value="Delete" class="btn btn-danger" />
+            
+            </form>
+        </div>
+}
+</div>
